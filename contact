@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - CareerZen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Contactez CareerZen</h1>
+    <p>Une question concernant nos services ? Nous sommes à votre écoute.</p>
+
+    <h2>Adresse e-mail</h2>
+    <p>
+      <a href="mailto:careerzen.contact@gmail.com">
+        careerzen.contact@gmail.com
+      </a>
+    </p>
+
+    <p>Vous pouvez nous écrire à tout moment. Nous vous répondrons dans les meilleurs délais.</p>
+
+    <p><a href="index.html">← Retour à l'accueil</a></p>
+  </main>
+</body>
+</html>
