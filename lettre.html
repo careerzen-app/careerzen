@@ -1,0 +1,342 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Créez une lettre de motivation professionnelle avec CareerZen.">
+  <meta name="theme-color" content="#10243a">
+
+  <title>Créer ma lettre de motivation - CareerZen</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .letter-main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 24px 85px;
+    }
+
+    .letter-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .letter-heading h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 14px 0;
+    }
+
+    .letter-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .letter-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .letter-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 30px #10243a08;
+    }
+
+    .letter-panel h2 {
+      font-size: 21px;
+      margin: 0 0 22px;
+    }
+
+    .letter-field {
+      margin-bottom: 17px;
+    }
+
+    .letter-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .letter-field input,
+    .letter-field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #dfe5e4;
+      border-radius: 7px;
+      font: 13px 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    .letter-field input:focus,
+    .letter-field textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px #2d8a8312;
+    }
+
+    .letter-field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .letter-field input::placeholder,
+    .letter-field textarea::placeholder {
+      color: #a2adb5;
+    }
+
+    .letter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .letter-preview {
+      min-height: 570px;
+      padding: 35px 30px;
+      background: #fff;
+      border: 1px solid #e4e8e6;
+      box-shadow: 0 8px 25px #10243a0a;
+      border-radius: 5px;
+      color: #283747;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .letter-preview-placeholder {
+      color: #98a4ad;
+      text-align: center;
+      padding-top: 170px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    .letter-price {
+      margin-top: 20px;
+      padding: 17px;
+      border-radius: 9px;
+      background: #f3f7f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .letter-price span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .letter-price strong {
+      color: var(--navy);
+      font: 800 22px Manrope, sans-serif;
+    }
+
+    .letter-message {
+      margin-top: 13px;
+      font-size: 12px;
+      color: var(--teal);
+      min-height: 20px;
+    }
+
+    @media(max-width: 750px) {
+      .letter-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .letter-main {
+        padding-top: 45px;
+      }
+
+      .letter-panel {
+        padding: 21px;
+      }
+
+      .letter-preview {
+        min-height: 450px;
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="CareerZen, accueil">
+    <span class="brand-mark">C</span>
+    <span>Career<span class="brand-accent">Zen</span></span>
+  </a>
+
+  <nav>
+    <a href="index.html#services">Nos services</a>
+    <a href="index.html#tarifs">Tarifs</a>
+    <a href="confidentialite.html">Confidentialité</a>
+  </nav>
+
+  <a class="nav-cta" href="index.html#tarifs">Voir les offres</a>
+
+  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    ☰
+  </button>
+</header>
+
+<main class="letter-main">
+
+  <div class="letter-heading">
+    <span class="eyebrow">VALORISEZ VOTRE CANDIDATURE</span>
+    <h1>Créez votre lettre de motivation</h1>
+    <p>
+      Renseignez vos informations pour préparer une lettre claire,
+      soignée et adaptée au poste recherché.
+    </p>
+  </div>
+
+  <div class="letter-layout">
+
+    <section class="letter-panel">
+      <h2>Vos informations</h2>
+
+      <form id="letter-form">
+
+        <div class="letter-field">
+          <label for="candidate-name">Nom et prénom *</label>
+          <input type="text" id="candidate-name" name="candidateName"
+            placeholder="Ex. : Marie Dupont" required>
+        </div>
+
+        <div class="letter-field">
+          <label for="candidate-email">Adresse e-mail</label>
+          <input type="email" id="candidate-email" name="candidateEmail"
+            placeholder="Ex. : marie@email.com">
+        </div>
+
+        <div class="letter-field">
+          <label for="candidate-phone">Téléphone</label>
+          <input type="tel" id="candidate-phone" name="candidatePhone"
+            placeholder="Ex. : +212 600 000 000">
+        </div>
+
+        <div class="letter-field">
+          <label for="candidate-city">Ville</label>
+          <input type="text" id="candidate-city" name="candidateCity"
+            placeholder="Votre ville">
+        </div>
+
+        <div class="letter-field">
+          <label for="company-name">Entreprise *</label>
+          <input type="text" id="company-name" name="companyName"
+            placeholder="Nom de l'entreprise" required>
+        </div>
+
+        <div class="letter-field">
+          <label for="recruiter-name">Nom du recruteur (facultatif)</label>
+          <input type="text" id="recruiter-name" name="recruiterName"
+            placeholder="Madame, Monsieur...">
+        </div>
+
+        <div class="letter-field">
+          <label for="job-title">Poste recherché *</label>
+          <input type="text" id="job-title" name="jobTitle"
+            placeholder="Ex. : Assistante administrative" required>
+        </div>
+
+        <div class="letter-field">
+          <label for="experience">Votre expérience et votre parcours</label>
+          <textarea id="experience" name="experience"
+            placeholder="Présentez brièvement votre expérience, votre formation ou votre parcours..."></textarea>
+        </div>
+
+        <div class="letter-field">
+          <label for="skills">Vos compétences et qualités</label>
+          <textarea id="skills" name="skills"
+            placeholder="Ex. : organisation, communication, travail en équipe..."></textarea>
+        </div>
+
+        <div class="letter-field">
+          <label for="motivation">Pourquoi souhaitez-vous ce poste ?</label>
+          <textarea id="motivation" name="motivation"
+            placeholder="Expliquez votre motivation et votre intérêt pour ce poste..."></textarea>
+        </div>
+
+        <div class="letter-actions">
+          <button type="submit" class="button button-primary">
+            Prévisualiser ma lettre →
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="letter-panel">
+      <h2>Aperçu de votre lettre</h2>
+
+      <div id="letter-preview" class="letter-preview">
+        <div class="letter-preview-placeholder">
+          Votre lettre apparaîtra ici après avoir rempli le formulaire.
+        </div>
+      </div>
+
+      <div class="letter-price">
+        <span>Lettre de motivation professionnelle</span>
+        <strong>2,99 €</strong>
+      </div>
+
+      <div class="letter-actions">
+        <button type="button" id="copy-letter" class="button button-primary">
+          Copier la lettre
+        </button>
+
+        <button type="button" id="download-letter" class="button button-primary">
+          Télécharger en PDF
+        </button>
+      </div>
+
+      <p id="letter-message" class="letter-message" aria-live="polite"></p>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+
+  <a class="brand footer-brand" href="index.html">
+    <span class="brand-mark">C</span>
+    <span>Career<span class="brand-accent">Zen</span></span>
+  </a>
+
+  <p>Préparez votre avenir en toute confiance.</p>
+
+  <div class="footer-links">
+    <a href="confidentialite.html">Politique de confidentialité</a>
+    <a href="cgv.html">Conditions générales de vente</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <small>
+    © <span id="year"></span> CareerZen. Tous droits réservés.
+  </small>
+
+</footer>
+
+<script src="app.js"></script>
+<script src="lettre.js"></script>
+
+</body>
+</html>
+```
