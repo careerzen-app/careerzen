@@ -1,189 +1,235 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("cv-form");
   const previewSection = document.getElementById("cv-preview-section");
   const preview = document.getElementById("cv-preview");
   const downloadButton = document.getElementById("download-cv");
+  const message = document.getElementById("download-message");
 
-  if (!form || !preview || !previewSection) return;
+  if (!form || !preview || !downloadButton) return;
 
-  const escapeHTML = value =>
-    String(value || "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
+  function getValue(name) {
+    const field = form.elements.namedItem(name);
+    return field ? field.value.trim() : "";
+  }
 
-  const getValue = (data, key) =>
-    escapeHTML(String(data.get(key) || "").trim());
+  function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
 
-  const section = (heading, value) => {
-    if (!value) return "";
-    return `
-      <section class="cv-section">
-        <h3>${heading}</h3>
-        <div class="cv-section-content">${value.replace(/\n/g, "<br>")}</div>
-      </section>
-    `;
-  };
+  function formatText(value) {
+    return escapeHTML(value).replace(/\n/g, "<br>");
+  }
 
-  form.addEventListener("submit", event => {
+  function makeList(value) {
+    return value
+      .split(",")
+      .map(item => item.trim())
+      .filter(Boolean)
+      .map(item => `<li>${escapeHTML(item)}</li>`)
+      .join("");
+  }
+
+  form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
 
-    const data = new FormData(form);
-    const name = getValue(data, "name");
-    const job = getValue(data, "job");
-    const email = getValue(data, "email");
-    const phone = getValue(data, "phone");
-    const city = getValue(data, "city");
-    const profile = getValue(data, "profile");
-    const experience = getValue(data, "experience");
-    const education = getValue(data, "education");
-    const skills = getValue(data, "skills");
-    const languages = getValue(data, "languages");
-    const template = data.get("template") === "classic"
-      ? "classic" : "modern";
+    const name = getValue("name");
+    const email = getValue("email");
+    const phone = getValue("phone");
+    const city = getValue("city");
+    const job = getValue("job");
+    const profile = getValue("profile");
+    const experience = getValue("experience");
+    const education = getValue("education");
+    const skills = getValue("skills");
+    const languages = getValue("languages");
+    const template = getValue("template");
 
-    const skillList = skills
-      ? skills.split(",").map(skill =>
-          `<li>${skill.trim()}</li>`).join("")
-      : "";
+    const accent = template === "classic" ? "#26364a" : "#087e83";
 
     preview.innerHTML = `
       <style>
-        #cv-preview .premium-cv {
-          display:grid;
-          grid-template-columns:32% 68%;
-          width:794px;
-          min-height:1123px;
-          margin:24px auto;
-          background:#fff;
-          color:#253347;
-          font-family:Arial,sans-serif;
-          overflow:hidden;
-          text-align:left;
+        #cv-preview {
+          width: 100%;
+          overflow-x: auto;
+          padding: 20px 0;
+          background: #f0f2f5;
         }
-        #cv-preview .cv-sidebar {
-          background:#15354b;
-          color:white;
-          padding:38px 25px;
-          overflow-wrap:anywhere;
+
+        .premium-cv {
+          width: 794px;
+          min-height: 1123px;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: row;
+          align-items: stretch;
+          background: #ffffff;
+          color: #263238;
+          font-family: Arial, Helvetica, sans-serif;
+          box-sizing: border-box;
+          overflow: hidden;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.12);
         }
-        #cv-preview .cv-main {
-          padding:45px 38px;
-          overflow-wrap:anywhere;
+
+        .premium-cv *,
+        .premium-cv *::before,
+        .premium-cv *::after {
+          box-sizing: border-box;
         }
-        #cv-preview .cv-name {
-          font-size:30px;
-          color:#15354b;
-          margin:0 0 12px;
-          overflow-wrap:anywhere;
+
+        .cv-sidebar {
+          display: block;
+          flex: 0 0 255px;
+          width: 255px;
+          min-width: 255px;
+          padding: 45px 25px;
+          background: ${accent};
+          color: #ffffff;
+          overflow-wrap: anywhere;
         }
-        #cv-preview .cv-job {
-          color:#138b91;
-          font-size:15px;
-          font-weight:bold;
-          letter-spacing:1.5px;
-          text-transform:uppercase;
-          margin-bottom:30px;
+
+        .cv-main {
+          display: block;
+          flex: 0 0 539px;
+          width: 539px;
+          min-width: 539px;
+          padding: 52px 38px;
+          background: #ffffff;
+          overflow-wrap: anywhere;
         }
-        #cv-preview .cv-sidebar h3 {
-          color:#66d2ce;
-          font-size:13px;
-          letter-spacing:1.5px;
-          text-transform:uppercase;
-          margin:28px 0 14px;
-          padding-bottom:8px;
-          border-bottom:1px solid #ffffff55;
+
+        .cv-name {
+          font-size: 29px;
+          line-height: 1.2;
+          font-weight: 700;
+          margin: 0 0 12px;
+          text-transform: uppercase;
+          overflow-wrap: anywhere;
         }
-        #cv-preview .cv-main h3 {
-          color:#138b91;
-          font-size:15px;
-          letter-spacing:1.4px;
-          text-transform:uppercase;
-          margin:28px 0 12px;
-          padding-bottom:8px;
-          border-bottom:2px solid #d9eeee;
+
+        .cv-job {
+          font-size: 15px;
+          line-height: 1.5;
+          margin: 0 0 30px;
+          color: #e6ffff;
         }
-        #cv-preview .cv-sidebar p,
-        #cv-preview .cv-sidebar li {
-          font-size:13px;
-          line-height:1.8;
-          color:#e5eef3;
-          overflow-wrap:anywhere;
+
+        .cv-sidebar h3 {
+          font-size: 14px;
+          text-transform: uppercase;
+          letter-spacing: 1.3px;
+          border-bottom: 1px solid rgba(255,255,255,0.5);
+          padding-bottom: 9px;
+          margin: 28px 0 13px;
         }
-        #cv-preview .cv-sidebar ul { padding-left:18px; }
-        #cv-preview .cv-main .cv-section-content {
-          font-size:14px;
-          line-height:1.85;
-          color:#46566a;
+
+        .cv-sidebar p,
+        .cv-sidebar li {
+          font-size: 12px;
+          line-height: 1.8;
+          margin: 0 0 7px;
+          color: #ffffff;
         }
-        #cv-preview .cv-initial {
-          width:66px;
-          height:66px;
-          border-radius:50%;
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          background:#138b91;
-          color:white;
-          font-size:25px;
-          font-weight:bold;
-          margin-bottom:30px;
+
+        .cv-sidebar ul {
+          padding-left: 18px;
+          margin: 0;
         }
-        #cv-preview .cv-contact {
-          font-size:13px;
-          line-height:1.9;
-          overflow-wrap:anywhere;
+
+        .cv-main h2 {
+          font-size: 15px;
+          color: ${accent};
+          text-transform: uppercase;
+          letter-spacing: 1.2px;
+          border-bottom: 2px solid ${accent};
+          padding-bottom: 9px;
+          margin: 0 0 15px;
         }
-        #cv-preview .classic .cv-sidebar {
-          background:#f0f2f5;
-          color:#253347;
-          border-right:3px solid #15354b;
+
+        .cv-main p {
+          font-size: 12px;
+          line-height: 1.8;
+          margin: 0 0 24px;
+          color: #424b55;
+          overflow-wrap: anywhere;
         }
-        #cv-preview .classic .cv-sidebar h3 { color:#15354b; }
-        #cv-preview .classic .cv-sidebar p,
-        #cv-preview .classic .cv-sidebar li { color:#46566a; }
-        #cv-preview .classic .cv-initial { background:#15354b; }
-        #cv-preview .classic .cv-job { color:#15354b; }
-        @media(max-width:600px) {
-          #cv-preview .premium-cv {
-            width:100%;
-            grid-template-columns:1fr;
+
+        .cv-section {
+          margin-bottom: 30px;
+        }
+
+        .cv-empty {
+          color: #8b929a !important;
+          font-style: italic;
+        }
+
+        @media print {
+          .premium-cv {
+            box-shadow: none;
+            margin: 0;
           }
         }
       </style>
 
-      <article class="premium-cv ${template}">
+      <article class="premium-cv">
         <aside class="cv-sidebar">
-          <div class="cv-initial">${name.charAt(0).toUpperCase()}</div>
-          <h3>Coordonnées</h3>
-          <div class="cv-contact">
-            ${email ? `<p>✉ ${email}</p>` : ""}
-            ${phone ? `<p>☎ ${phone}</p>` : ""}
-            ${city ? `<p>⌖ ${city}</p>` : ""}
-          </div>
-          ${skillList ? `<h3>Compétences</h3><ul>${skillList}</ul>` : ""}
-          ${languages ? `<h3>Langues</h3><p>${languages.replace(/\n/g, "<br>")}</p>` : ""}
+          <h1 class="cv-name">${escapeHTML(name || "Votre nom")}</h1>
+          <p class="cv-job">${escapeHTML(job || "Poste recherché")}</p>
+
+          <h3>Contact</h3>
+          <p>${escapeHTML(email)}</p>
+          ${phone ? `<p>${escapeHTML(phone)}</p>` : ""}
+          ${city ? `<p>${escapeHTML(city)}</p>` : ""}
+
+          <h3>Compétences</h3>
+          ${
+            skills
+              ? `<ul>${makeList(skills)}</ul>`
+              : `<p class="cv-empty">À compléter</p>`
+          }
+
+          <h3>Langues</h3>
+          <p>${languages ? formatText(languages) : "À compléter"}</p>
         </aside>
+
         <div class="cv-main">
-          <h1 class="cv-name">${name}</h1>
-          <div class="cv-job">${job}</div>
-          ${section("Profil professionnel", profile)}
-          ${section("Expérience professionnelle", experience)}
-          ${section("Formation", education)}
+          <section class="cv-section">
+            <h2>Profil professionnel</h2>
+            <p class="${profile ? "" : "cv-empty"}">
+              ${profile ? formatText(profile) : "Présentez votre profil professionnel ici."}
+            </p>
+          </section>
+
+          <section class="cv-section">
+            <h2>Expérience professionnelle</h2>
+            <p class="${experience ? "" : "cv-empty"}">
+              ${experience ? formatText(experience) : "Ajoutez vos expériences professionnelles ici."}
+            </p>
+          </section>
+
+          <section class="cv-section">
+            <h2>Formation</h2>
+            <p class="${education ? "" : "cv-empty"}">
+              ${education ? formatText(education) : "Ajoutez vos diplômes et formations ici."}
+            </p>
+          </section>
         </div>
       </article>
     `;
 
     previewSection.hidden = false;
-    previewSection.scrollIntoView({ behavior:"smooth" });
+    previewSection.scrollIntoView({ behavior: "smooth" });
   });
 
-  downloadButton?.addEventListener("click", async () => {
+  downloadButton.addEventListener("click", async function () {
     const cv = preview.querySelector(".premium-cv");
 
     if (!cv) {
@@ -191,60 +237,62 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (!window.html2pdf) {
-      alert("Le service PDF n'est pas chargé. Rechargez la page.");
+    if (typeof window.html2pdf !== "function") {
+      alert("Le service PDF n'est pas chargé. Vérifiez votre connexion Internet et rechargez la page.");
       return;
     }
 
     downloadButton.disabled = true;
     downloadButton.textContent = "Création du PDF...";
+    if (message) message.textContent = "Veuillez patienter pendant la création de votre CV.";
 
     try {
       await document.fonts.ready;
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise(resolve => setTimeout(resolve, 300));
 
       const options = {
         margin: 0,
         filename: "CV_CareerZen.pdf",
-        image: { type:"jpeg", quality:0.98 },
+        image: {
+          type: "jpeg",
+          quality: 0.98
+        },
         html2canvas: {
-          scale:2,
-          useCORS:true,
-          backgroundColor:"#ffffff",
-          logging:false,
-          width:794,
-          windowWidth:1000,
-          scrollX:0,
-          scrollY:0
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          logging: false,
+          width: 794,
+          windowWidth: 794,
+          scrollX: 0,
+          scrollY: 0
         },
         jsPDF: {
-          unit:"mm",
-          format:"a4",
-          orientation:"portrait"
+          unit: "mm",
+          format: "a4",
+          orientation: "portrait"
         },
-        pagebreak: { mode:["css","legacy"] }
+        pagebreak: {
+          mode: ["avoid-all"]
+        }
       };
 
-      const worker = window.html2pdf()
+      await window.html2pdf()
         .set(options)
         .from(cv)
-        .toContainer()
-        .toCanvas();
+        .save();
 
-      const canvas = await worker.get("canvas");
-
-      if (!canvas || canvas.width === 0 || canvas.height === 0) {
-        throw new Error("Le CV n'a pas pu être capturé.");
+      if (message) {
+        message.textContent = "Votre PDF a été créé. Vérifiez que les deux colonnes apparaissent correctement.";
       }
-
-      await worker.toPdf().save();
-
     } catch (error) {
       console.error("Erreur PDF :", error);
-      alert("Le PDF n'a pas pu être créé. Réessayez après avoir rechargé la page.");
+      alert("Une erreur est survenue pendant la création du PDF. Réessayez.");
+      if (message) message.textContent = "Le téléchargement a échoué. Veuillez réessayer.";
     } finally {
       downloadButton.disabled = false;
       downloadButton.textContent = "Télécharger mon CV en PDF";
     }
   });
 });
+
