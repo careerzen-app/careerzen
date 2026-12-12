@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .join("");
   }
 
-  // Ajoute le champ photo automatiquement.
+  // Champ photo facultatif
   if (!form.elements.namedItem("photo")) {
     const photoWrap = document.createElement("div");
     photoWrap.className = "cv-photo-field";
@@ -55,10 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const submitArea = form.querySelector(".cv-submit-area");
 
-    // Correction : insère le champ photo avant la zone du bouton.
-    if (submitArea && submitArea.parentNode === form) {
-      form.insertBefore(photoWrap, submitArea);
-    } else if (submitArea) {
+    if (submitArea) {
       submitArea.parentNode.insertBefore(photoWrap, submitArea);
     } else {
       form.appendChild(photoWrap);
@@ -181,21 +178,6 @@ document.addEventListener("DOMContentLoaded", function () {
           border-radius: 50%;
           object-fit: cover;
           border: 5px solid rgba(255,255,255,.22);
-          background: #e7edf2;
-        }
-        .cv-photo-placeholder {
-          width: 132px;
-          height: 132px;
-          margin: 0 auto 25px;
-          border-radius: 50%;
-          border: 2px dashed rgba(255,255,255,.38);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: #c8d8e2;
-          font-size: 10px;
-          letter-spacing: 1px;
-          text-align: center;
         }
         .cv-kicker {
           font-size: 10px;
@@ -297,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <td class="cv-sidebar">
               ${photoDataUrl
                 ? `<img class="cv-photo" src="${photoDataUrl}" alt="Photo professionnelle">`
-                : `<div class="cv-photo-placeholder">PHOTO<br>FACULTATIVE</div>`}
+                : ""}
               <p class="cv-kicker">Curriculum Vitae</p>
               <h1 class="cv-name">${safe(name || "Votre nom")}</h1>
               <p class="cv-job">${safe(job || "Poste recherché")}</p>
@@ -416,7 +398,6 @@ document.addEventListener("DOMContentLoaded", function () {
         pageWidth / canvas.width,
         pageHeight / canvas.height
       );
-
       const imageWidth = canvas.width * ratio;
       const imageHeight = canvas.height * ratio;
       const x = (pageWidth - imageWidth) / 2;
