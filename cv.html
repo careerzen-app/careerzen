@@ -4,9 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="Créez un CV professionnel, moderne et élégant avec CareerZen.">
-
   <title>Créer mon CV professionnel - CareerZen</title>
 
   <link rel="stylesheet" href="styles.css">
@@ -30,9 +28,7 @@
       --cz-white: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -72,9 +68,7 @@
       text-decoration: none;
     }
 
-    .site-header nav a:hover {
-      color: var(--cz-teal);
-    }
+    .site-header nav a:hover { color: var(--cz-teal); }
 
     .cv-page {
       max-width: 1000px;
@@ -181,9 +175,7 @@
       margin: 31px 0 20px;
     }
 
-    .cv-section-heading:first-of-type {
-      margin-top: 0;
-    }
+    .cv-section-heading:first-of-type { margin-top: 0; }
 
     .cv-section-number {
       width: 34px;
@@ -213,9 +205,7 @@
       margin: 4px 0 0;
     }
 
-    .cv-field {
-      margin-bottom: 19px;
-    }
+    .cv-field { margin-bottom: 19px; }
 
     .cv-field label {
       display: block;
@@ -225,9 +215,7 @@
       margin-bottom: 8px;
     }
 
-    .cv-field label span {
-      color: #d04444;
-    }
+    .cv-field label span { color: #d04444; }
 
     .cv-field input,
     .cv-field textarea,
@@ -260,9 +248,7 @@
     }
 
     .cv-field input::placeholder,
-    .cv-field textarea::placeholder {
-      color: #a2acb8;
-    }
+    .cv-field textarea::placeholder { color: #a2acb8; }
 
     .cv-field small {
       display: block;
@@ -346,9 +332,7 @@
       margin-bottom: 15px;
     }
 
-    .cv-step:last-child {
-      margin-bottom: 0;
-    }
+    .cv-step:last-child { margin-bottom: 0; }
 
     .cv-step-icon {
       width: 25px;
@@ -457,9 +441,7 @@
       cursor: pointer;
     }
 
-    #download-cv:hover {
-      background: #107f80;
-    }
+    #download-cv:hover { background: #107f80; }
 
     #download-cv:disabled {
       opacity: 0.65;
@@ -492,54 +474,33 @@
       margin: 0 9px;
     }
 
-    .site-footer a:hover {
-      color: var(--cz-teal);
-    }
+    .site-footer a:hover { color: var(--cz-teal); }
 
     @media (max-width: 850px) {
-      .cv-layout {
-        grid-template-columns: 1fr;
-      }
+      .cv-layout { grid-template-columns: 1fr; }
 
       .cv-side-panel {
         display: grid;
         grid-template-columns: 1fr 1fr;
       }
 
-      .cv-price-card {
-        grid-column: 1 / -1;
-      }
+      .cv-price-card { grid-column: 1 / -1; }
     }
 
     @media (max-width: 600px) {
-      .cv-page {
-        padding: 35px 14px 55px;
-      }
-
-      .cv-form-card {
-        padding: 23px 17px;
-      }
+      .cv-page { padding: 35px 14px 55px; }
+      .cv-form-card { padding: 23px 17px; }
 
       .cv-two-columns {
         grid-template-columns: 1fr;
         gap: 0;
       }
 
-      .cv-side-panel {
-        display: flex;
-      }
+      .cv-side-panel { display: flex; }
+      #cv-preview-section { padding: 20px 12px; }
+      .cv-hero p { font-size: 14px; }
 
-      #cv-preview-section {
-        padding: 20px 12px;
-      }
-
-      .cv-hero p {
-        font-size: 14px;
-      }
-
-      .cv-benefits {
-        gap: 10px 16px;
-      }
+      .cv-benefits { gap: 10px 16px; }
     }
   </style>
 </head>
@@ -549,7 +510,6 @@
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="logo">CareerZen</a>
-
       <nav>
         <a href="index.html">← Accueil</a>
       </nav>
@@ -560,7 +520,6 @@
 
     <section class="cv-hero">
       <span class="cv-eyebrow">Votre carrière commence ici</span>
-
       <h1>Créez un CV qui vous distingue.</h1>
 
       <p>
@@ -600,61 +559,38 @@
 
           <div class="cv-field">
             <label for="name">Nom complet <span>*</span></label>
-            <input
-              id="name"
-              name="name"
-              type="text"
+            <input id="name" name="name" type="text"
               placeholder="Ex. : Sophie Martin"
-              autocomplete="name"
-              required
-            >
+              autocomplete="name" required>
           </div>
 
           <div class="cv-two-columns">
             <div class="cv-field">
               <label for="email">Adresse e-mail <span>*</span></label>
-              <input
-                id="email"
-                name="email"
-                type="email"
+              <input id="email" name="email" type="email"
                 placeholder="exemple@email.com"
-                autocomplete="email"
-                required
-              >
+                autocomplete="email" required>
             </div>
 
             <div class="cv-field">
               <label for="phone">Téléphone</label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
+              <input id="phone" name="phone" type="tel"
                 placeholder="+212 6 00 00 00 00"
-                autocomplete="tel"
-              >
+                autocomplete="tel">
             </div>
           </div>
 
           <div class="cv-field">
             <label for="city">Ville et pays</label>
-            <input
-              id="city"
-              name="city"
-              type="text"
+            <input id="city" name="city" type="text"
               placeholder="Ex. : Casablanca, Maroc"
-              autocomplete="address-level2"
-            >
+              autocomplete="address-level2">
           </div>
 
           <div class="cv-field">
             <label for="job">Poste recherché <span>*</span></label>
-            <input
-              id="job"
-              name="job"
-              type="text"
-              placeholder="Ex. : Assistante administrative"
-              required
-            >
+            <input id="job" name="job" type="text"
+              placeholder="Ex. : Assistante administrative" required>
             <small>Indiquez le métier ou le poste que vous souhaitez obtenir.</small>
           </div>
 
@@ -668,12 +604,8 @@
 
           <div class="cv-field">
             <label for="profile">Votre présentation</label>
-            <textarea
-              id="profile"
-              name="profile"
-              rows="4"
-              placeholder="Présentez votre expérience, vos qualités professionnelles et vos objectifs..."
-            ></textarea>
+            <textarea id="profile" name="profile" rows="4"
+              placeholder="Présentez votre expérience, vos qualités professionnelles et vos objectifs..."></textarea>
             <small>Quelques phrases suffisent pour donner envie au recruteur de découvrir votre parcours.</small>
           </div>
 
@@ -687,17 +619,13 @@
 
           <div class="cv-field">
             <label for="experience">Vos expériences</label>
-            <textarea
-              id="experience"
-              name="experience"
-              rows="6"
+            <textarea id="experience" name="experience" rows="6"
               placeholder="Ex. :
 2022 – 2025 | Assistante administrative
 Entreprise ABC
 - Gestion des dossiers clients
 - Organisation des réunions
-- Suivi administratif..."
-            ></textarea>
+- Suivi administratif..."></textarea>
             <small>Précisez les postes occupés, les entreprises, les dates et vos principales missions.</small>
           </div>
 
@@ -711,14 +639,10 @@ Entreprise ABC
 
           <div class="cv-field">
             <label for="education">Diplômes et formations</label>
-            <textarea
-              id="education"
-              name="education"
-              rows="4"
+            <textarea id="education" name="education" rows="4"
               placeholder="Ex. :
 2021 – 2022 | Licence en gestion
-Université de Casablanca"
-            ></textarea>
+Université de Casablanca"></textarea>
           </div>
 
           <div class="cv-section-heading">
@@ -731,23 +655,15 @@ Université de Casablanca"
 
           <div class="cv-field">
             <label for="skills">Compétences</label>
-            <textarea
-              id="skills"
-              name="skills"
-              rows="3"
-              placeholder="Ex. : Gestion de projet, Excel, Communication, Organisation..."
-            ></textarea>
+            <textarea id="skills" name="skills" rows="3"
+              placeholder="Ex. : Gestion de projet, Excel, Communication, Organisation..."></textarea>
             <small>Séparez vos compétences par des virgules.</small>
           </div>
 
           <div class="cv-field">
             <label for="languages">Langues et niveaux</label>
-            <input
-              id="languages"
-              name="languages"
-              type="text"
-              placeholder="Ex. : Français (courant), Anglais (intermédiaire)"
-            >
+            <input id="languages" name="languages" type="text"
+              placeholder="Ex. : Français (courant), Anglais (intermédiaire)">
           </div>
 
           <div class="cv-section-heading">
@@ -761,16 +677,13 @@ Université de Casablanca"
           <div class="cv-field">
             <label for="template">Modèle de CV</label>
             <select id="template" name="template">
-              <option value="modern">Moderne – Bleu nuit et turquoise</option>
-              <option value="classic">Classique – Bleu professionnel</option>
+              <option value="modern">CV Pro – Bleu nuit et turquoise (4,99 €)</option>
+              <option value="classic">CV Classique – Noir et blanc (2,99 €)</option>
             </select>
           </div>
 
           <div class="cv-submit-area">
-            <button type="submit">
-              Prévisualiser mon CV →
-            </button>
-
+            <button type="submit">Prévisualiser mon CV →</button>
             <p class="cv-submit-note">
               Vérifiez votre CV avant de préparer votre document PDF.
             </p>
@@ -819,16 +732,15 @@ Université de Casablanca"
         </div>
 
         <div class="cv-price-card">
-          <p class="price-label">Votre CV professionnel</p>
-          <p class="price">4,99 €</p>
-          <p>
+          <p class="price-label" id="price-label">Votre CV Pro</p>
+          <p class="price" id="cv-price">4,99 €</p>
+          <p id="price-description">
             Une présentation soignée pour valoriser votre parcours
             et renforcer votre candidature.
           </p>
         </div>
 
       </aside>
-
     </div>
 
     <section id="cv-preview-section" hidden>
@@ -842,7 +754,10 @@ Université de Casablanca"
       <div id="cv-preview"></div>
 
       <div class="cv-download-area">
-        <strong>CV professionnel : 4,99 €</strong>
+        <strong>
+          <span id="preview-model-name">CV Pro</span> :
+          <span id="preview-price">4,99 €</span>
+        </strong>
 
         <button type="button" id="download-cv">
           Télécharger mon CV en PDF
@@ -862,6 +777,42 @@ Université de Casablanca"
     <a href="confidentialite.html">Confidentialité</a>
     <a href="contact.html">Contact</a>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const template = document.getElementById("template");
+      const price = document.getElementById("cv-price");
+      const priceLabel = document.getElementById("price-label");
+      const priceDescription = document.getElementById("price-description");
+      const previewPrice = document.getElementById("preview-price");
+      const previewModelName = document.getElementById("preview-model-name");
+
+      function updateCvPrice() {
+        if (!template) return;
+
+        const isClassic = template.value === "classic";
+
+        const amount = isClassic ? "2,99 €" : "4,99 €";
+        const modelName = isClassic ? "CV Classique" : "CV Pro";
+
+        if (price) price.textContent = amount;
+        if (priceLabel) priceLabel.textContent = modelName;
+        if (previewPrice) previewPrice.textContent = amount;
+        if (previewModelName) previewModelName.textContent = modelName;
+
+        if (priceDescription) {
+          priceDescription.textContent = isClassic
+            ? "Un CV traditionnel, sobre et élégant en noir et blanc."
+            : "Un CV moderne et professionnel avec une présentation en deux colonnes.";
+        }
+      }
+
+      if (template) {
+        template.addEventListener("change", updateCvPrice);
+        updateCvPrice();
+      }
+    });
+  </script>
 
 </body>
 </html>
