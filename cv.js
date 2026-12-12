@@ -47,15 +47,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const languages = value("languages");
 
     const accent = value("template") === "classic"
-      ? "#26364a" : "#087e83";
+      ? "#26364a" : "#159b9b";
+
+    const navy = "#172b43";
 
     preview.innerHTML = `
       <style>
         #cv-preview {
           width: 100%;
           overflow-x: auto;
-          padding: 20px 0;
-          background: #f0f2f5;
+          padding: 25px 0;
+          background: #edf1f5;
         }
 
         .premium-cv {
@@ -66,9 +68,9 @@ document.addEventListener("DOMContentLoaded", function () {
           border-spacing: 0;
           table-layout: fixed;
           background: #ffffff;
-          color: #263238;
+          color: #26364a;
           font-family: Arial, Helvetica, sans-serif;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+          box-shadow: 0 8px 30px rgba(20,40,60,0.16);
         }
 
         .premium-cv,
@@ -86,85 +88,128 @@ document.addEventListener("DOMContentLoaded", function () {
 
         .premium-cv td.cv-sidebar {
           width: 255px;
-          min-width: 255px;
-          padding: 45px 25px;
+          padding: 48px 25px;
           vertical-align: top;
-          background-color: ${accent} !important;
+          background-color: ${navy} !important;
           color: #ffffff !important;
           overflow-wrap: anywhere;
         }
 
         .premium-cv td.cv-main {
           width: 539px;
-          padding: 52px 38px;
+          padding: 55px 39px;
           vertical-align: top;
           background-color: #ffffff !important;
-          color: #263238;
+          color: #26364a;
           overflow-wrap: anywhere;
+        }
+
+        .cv-kicker {
+          font-size: 10px;
+          font-weight: bold;
+          letter-spacing: 2px;
+          color: #8fd7d5;
+          margin: 0 0 22px;
+          text-transform: uppercase;
         }
 
         .cv-name {
           font-size: 27px;
           line-height: 1.25;
-          font-weight: bold;
-          margin: 0 0 12px;
+          font-weight: 700;
+          margin: 0 0 13px;
           text-transform: uppercase;
+          color: #ffffff;
+          overflow-wrap: anywhere;
         }
 
         .cv-job {
-          font-size: 15px;
-          line-height: 1.5;
-          margin: 0 0 30px;
-          color: #e6ffff !important;
+          font-size: 14px;
+          line-height: 1.6;
+          margin: 0 0 32px;
+          color: #b8d4df !important;
         }
 
         .cv-sidebar h3 {
-          font-size: 14px;
+          font-size: 12px;
           text-transform: uppercase;
-          letter-spacing: 1px;
-          border-bottom: 1px solid rgba(255,255,255,0.5);
-          padding-bottom: 9px;
-          margin: 28px 0 13px;
-          color: #ffffff;
+          letter-spacing: 1.5px;
+          color: #8fd7d5;
+          border-bottom: 1px solid rgba(255,255,255,0.22);
+          padding-bottom: 11px;
+          margin: 29px 0 15px;
         }
 
         .cv-sidebar p,
         .cv-sidebar li {
-          font-size: 12px;
-          line-height: 1.8;
-          margin: 0 0 7px;
-          color: #ffffff !important;
+          font-size: 11px;
+          line-height: 1.9;
+          margin: 0 0 8px;
+          color: #f0f5f8 !important;
+          overflow-wrap: anywhere;
         }
 
         .cv-sidebar ul {
-          padding-left: 18px;
+          padding-left: 17px;
           margin: 0;
         }
 
-        .cv-main h2 {
-          font-size: 15px;
-          color: ${accent};
+        .cv-main-top {
+          border-bottom: 3px solid ${accent};
+          padding-bottom: 20px;
+          margin-bottom: 35px;
+        }
+
+        .cv-main-label {
+          font-size: 10px;
+          letter-spacing: 2px;
           text-transform: uppercase;
-          letter-spacing: 1px;
-          border-bottom: 2px solid ${accent};
-          padding-bottom: 9px;
-          margin: 0 0 15px;
+          color: #8493a2;
+          margin: 0 0 9px;
+        }
+
+        .cv-main-heading {
+          font-size: 23px;
+          font-weight: bold;
+          line-height: 1.3;
+          color: ${navy};
+          margin: 0;
+        }
+
+        .cv-section {
+          margin-bottom: 34px;
+        }
+
+        .cv-main h2 {
+          font-size: 13px;
+          color: ${navy};
+          text-transform: uppercase;
+          letter-spacing: 1.4px;
+          margin: 0 0 17px;
+          padding-left: 12px;
+          border-left: 4px solid ${accent};
         }
 
         .cv-main p {
           font-size: 12px;
-          line-height: 1.8;
-          margin: 0 0 24px;
-          color: #424b55;
-        }
-
-        .cv-section {
-          margin-bottom: 30px;
+          line-height: 1.9;
+          margin: 0 0 12px;
+          color: #4b5968;
+          overflow-wrap: anywhere;
         }
 
         .cv-empty {
-          color: #8b929a !important;
+          color: #9aa4ae !important;
           font-style: italic;
+        }
+
+        .cv-footer {
+          margin-top: 50px;
+          padding-top: 12px;
+          border-top: 1px solid #e5e9ed;
+          font-size: 9px;
+          color: #9aa4ae;
+          letter-spacing: 1px;
         }
       </style>
 
@@ -175,26 +220,34 @@ document.addEventListener("DOMContentLoaded", function () {
         </colgroup>
         <tbody>
           <tr>
-            <td class="cv-sidebar" style="background-color:${accent};">
+            <td class="cv-sidebar" style="background-color:${navy};">
+              <p class="cv-kicker">Curriculum Vitae</p>
+
               <h1 class="cv-name">${safe(name || "Votre nom")}</h1>
               <p class="cv-job">${safe(job || "Poste recherché")}</p>
 
-              <h3>Contact</h3>
+              <h3>Coordonnées</h3>
               <p>${safe(email)}</p>
               ${phone ? `<p>${safe(phone)}</p>` : ""}
               ${city ? `<p>${safe(city)}</p>` : ""}
 
               <h3>Compétences</h3>
-              ${skills ? `<ul>${skillList(skills)}</ul>` :
-                `<p class="cv-empty">À compléter</p>`}
+              ${skills
+                ? `<ul>${skillList(skills)}</ul>`
+                : `<p class="cv-empty">À compléter</p>`}
 
               <h3>Langues</h3>
               <p>${languages ? formatted(languages) : "À compléter"}</p>
             </td>
 
             <td class="cv-main">
+              <div class="cv-main-top">
+                <p class="cv-main-label">Profil professionnel</p>
+                <p class="cv-main-heading">${safe(job || "Parcours professionnel")}</p>
+              </div>
+
               <section class="cv-section">
-                <h2>Profil professionnel</h2>
+                <h2>À propos</h2>
                 <p class="${profile ? "" : "cv-empty"}">
                   ${profile ? formatted(profile) : "Présentez votre profil professionnel ici."}
                 </p>
@@ -213,6 +266,8 @@ document.addEventListener("DOMContentLoaded", function () {
                   ${education ? formatted(education) : "Ajoutez vos diplômes et formations ici."}
                 </p>
               </section>
+
+              <div class="cv-footer">CAREERZEN · CV PROFESSIONNEL</div>
             </td>
           </tr>
         </tbody>
@@ -273,7 +328,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const pdf = await worker.toPdf().get("pdf");
 
-      // Remplacer les pages automatiques par une page A4 unique.
       while (pdf.internal.getNumberOfPages() > 0) {
         pdf.deletePage(1);
       }
@@ -282,6 +336,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const pageWidth = 210;
       const pageHeight = 297;
+
       const ratio = Math.min(
         pageWidth / canvas.width,
         pageHeight / canvas.height
