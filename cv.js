@@ -14,15 +14,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function safe(text) {
-    return String(text).replace(/[&<>"']/g, function (char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      }[char];
-    });
+    return String(text).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;",
+      '"': "&quot;", "'": "&#039;"
+    })[char]);
   }
 
   function formatted(text) {
@@ -52,8 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const languages = value("languages");
 
     const accent = value("template") === "classic"
-      ? "#26364a"
-      : "#087e83";
+      ? "#26364a" : "#087e83";
 
     preview.innerHTML = `
       <style>
@@ -65,34 +59,47 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .premium-cv {
-          width: 794px;
+          width: 794px !important;
           min-height: 1123px;
           margin: 0 auto;
-          display: table;
-          table-layout: fixed;
           border-collapse: collapse;
-          background: white;
+          border-spacing: 0;
+          table-layout: fixed;
+          background: #ffffff;
           color: #263238;
           font-family: Arial, Helvetica, sans-serif;
           box-shadow: 0 4px 20px rgba(0,0,0,0.12);
         }
 
-        .cv-sidebar {
-          display: table-cell;
-          vertical-align: top;
+        .premium-cv,
+        .premium-cv * {
+          box-sizing: border-box;
+        }
+
+        .premium-cv col.sidebar-column {
           width: 255px;
+        }
+
+        .premium-cv col.main-column {
+          width: 539px;
+        }
+
+        .premium-cv td.cv-sidebar {
+          width: 255px;
+          min-width: 255px;
           padding: 45px 25px;
-          background: ${accent};
-          color: white;
+          vertical-align: top;
+          background-color: ${accent} !important;
+          color: #ffffff !important;
           overflow-wrap: anywhere;
         }
 
-        .cv-main {
-          display: table-cell;
-          vertical-align: top;
+        .premium-cv td.cv-main {
           width: 539px;
           padding: 52px 38px;
-          background: white;
+          vertical-align: top;
+          background-color: #ffffff !important;
+          color: #263238;
           overflow-wrap: anywhere;
         }
 
@@ -108,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
           font-size: 15px;
           line-height: 1.5;
           margin: 0 0 30px;
-          color: #e6ffff;
+          color: #e6ffff !important;
         }
 
         .cv-sidebar h3 {
@@ -118,6 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
           border-bottom: 1px solid rgba(255,255,255,0.5);
           padding-bottom: 9px;
           margin: 28px 0 13px;
+          color: #ffffff;
         }
 
         .cv-sidebar p,
@@ -125,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
           font-size: 12px;
           line-height: 1.8;
           margin: 0 0 7px;
-          color: white;
+          color: #ffffff !important;
         }
 
         .cv-sidebar ul {
@@ -161,48 +169,53 @@ document.addEventListener("DOMContentLoaded", function () {
       </style>
 
       <table class="premium-cv">
-        <tr>
-          <td class="cv-sidebar">
-            <h1 class="cv-name">${safe(name || "Votre nom")}</h1>
-            <p class="cv-job">${safe(job || "Poste recherché")}</p>
+        <colgroup>
+          <col class="sidebar-column">
+          <col class="main-column">
+        </colgroup>
+        <tbody>
+          <tr>
+            <td class="cv-sidebar" style="background-color:${accent};">
+              <h1 class="cv-name">${safe(name || "Votre nom")}</h1>
+              <p class="cv-job">${safe(job || "Poste recherché")}</p>
 
-            <h3>Contact</h3>
-            <p>${safe(email)}</p>
-            ${phone ? `<p>${safe(phone)}</p>` : ""}
-            ${city ? `<p>${safe(city)}</p>` : ""}
+              <h3>Contact</h3>
+              <p>${safe(email)}</p>
+              ${phone ? `<p>${safe(phone)}</p>` : ""}
+              ${city ? `<p>${safe(city)}</p>` : ""}
 
-            <h3>Compétences</h3>
-            ${skills
-              ? `<ul>${skillList(skills)}</ul>`
-              : `<p class="cv-empty">À compléter</p>`}
+              <h3>Compétences</h3>
+              ${skills ? `<ul>${skillList(skills)}</ul>` :
+                `<p class="cv-empty">À compléter</p>`}
 
-            <h3>Langues</h3>
-            <p>${languages ? formatted(languages) : "À compléter"}</p>
-          </td>
+              <h3>Langues</h3>
+              <p>${languages ? formatted(languages) : "À compléter"}</p>
+            </td>
 
-          <td class="cv-main">
-            <section class="cv-section">
-              <h2>Profil professionnel</h2>
-              <p class="${profile ? "" : "cv-empty"}">
-                ${profile ? formatted(profile) : "Présentez votre profil professionnel ici."}
-              </p>
-            </section>
+            <td class="cv-main">
+              <section class="cv-section">
+                <h2>Profil professionnel</h2>
+                <p class="${profile ? "" : "cv-empty"}">
+                  ${profile ? formatted(profile) : "Présentez votre profil professionnel ici."}
+                </p>
+              </section>
 
-            <section class="cv-section">
-              <h2>Expérience professionnelle</h2>
-              <p class="${experience ? "" : "cv-empty"}">
-                ${experience ? formatted(experience) : "Ajoutez vos expériences professionnelles ici."}
-              </p>
-            </section>
+              <section class="cv-section">
+                <h2>Expérience professionnelle</h2>
+                <p class="${experience ? "" : "cv-empty"}">
+                  ${experience ? formatted(experience) : "Ajoutez vos expériences professionnelles ici."}
+                </p>
+              </section>
 
-            <section class="cv-section">
-              <h2>Formation</h2>
-              <p class="${education ? "" : "cv-empty"}">
-                ${education ? formatted(education) : "Ajoutez vos diplômes et formations ici."}
-              </p>
-            </section>
-          </td>
-        </tr>
+              <section class="cv-section">
+                <h2>Formation</h2>
+                <p class="${education ? "" : "cv-empty"}">
+                  ${education ? formatted(education) : "Ajoutez vos diplômes et formations ici."}
+                </p>
+              </section>
+            </td>
+          </tr>
+        </tbody>
       </table>
     `;
 
@@ -219,16 +232,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (typeof window.html2pdf !== "function") {
-      alert("Le service PDF n'est pas chargé. Rechargez la page et réessayez.");
+      alert("Le service PDF n'est pas chargé. Rechargez la page.");
       return;
     }
 
     downloadButton.disabled = true;
     downloadButton.textContent = "Création du PDF...";
-
-    if (message) {
-      message.textContent = "Préparation de votre document...";
-    }
 
     try {
       await document.fonts.ready;
@@ -236,17 +245,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const worker = window.html2pdf()
         .set({
           margin: 0,
-          image: {
-            type: "jpeg",
-            quality: 0.98
-          },
+          filename: "CV_CareerZen.pdf",
+          image: { type: "jpeg", quality: 0.98 },
           html2canvas: {
             scale: 2,
             useCORS: true,
             backgroundColor: "#ffffff",
             logging: false,
-            width: 794,
-            windowWidth: 794,
             scrollX: 0,
             scrollY: 0
           },
@@ -254,7 +259,8 @@ document.addEventListener("DOMContentLoaded", function () {
             unit: "mm",
             format: "a4",
             orientation: "portrait"
-          }
+          },
+          pagebreak: { mode: ["avoid-all"] }
         })
         .from(cv)
         .toCanvas();
@@ -267,31 +273,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const pdf = await worker.toPdf().get("pdf");
 
-      // Garder une seule page et y placer le CV entier.
-      while (pdf.internal.getNumberOfPages() > 1) {
-        pdf.deletePage(pdf.internal.getNumberOfPages());
+      // Remplacer les pages automatiques par une page A4 unique.
+      while (pdf.internal.getNumberOfPages() > 0) {
+        pdf.deletePage(1);
       }
 
-      pdf.setPage(1);
+      pdf.addPage("a4", "portrait");
 
       const pageWidth = 210;
       const pageHeight = 297;
-
-      const scale = Math.min(
+      const ratio = Math.min(
         pageWidth / canvas.width,
         pageHeight / canvas.height
       );
 
-      const imageWidth = canvas.width * scale;
-      const imageHeight = canvas.height * scale;
+      const imageWidth = canvas.width * ratio;
+      const imageHeight = canvas.height * ratio;
 
       const x = (pageWidth - imageWidth) / 2;
       const y = (pageHeight - imageHeight) / 2;
 
-      const image = canvas.toDataURL("image/jpeg", 0.98);
-
       pdf.addImage(
-        image,
+        canvas.toDataURL("image/jpeg", 0.98),
         "JPEG",
         x,
         y,
@@ -304,13 +307,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (message) {
         message.textContent = "Votre CV PDF a été créé.";
       }
-
     } catch (error) {
-      console.error("Erreur PDF :", error);
-      alert("La création du PDF a échoué. Réessayez.");
-      if (message) {
-        message.textContent = "Une erreur est survenue.";
-      }
+      console.error(error);
+      alert("Une erreur est survenue pendant la création du PDF.");
     } finally {
       downloadButton.disabled = false;
       downloadButton.textContent = "Télécharger mon CV en PDF";
